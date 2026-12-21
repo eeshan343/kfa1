@@ -1,0 +1,248 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type VirtualPetHub = 
+ record {
+   accessories: vec text;
+   decorations: vec text;
+   growthStage: nat;
+   happinessLevel: nat;
+   homeStyle: text;
+   petName: text;
+   trophies: nat;
+   userId: principal;
+   warnedAboutExtremeChanges: bool;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   accessibilitySettings: AccessibilitySettings;
+   age: nat;
+   approvedContacts: vec principal;
+   avatarConfig: opt AvatarConfig;
+   avatarUrl: text;
+   contentFilterLevel: text;
+   mascotPreference: text;
+   name: text;
+   parentPrincipal: principal;
+   screenTimeLimit: nat;
+   theme: text;
+ };
+type UserApprovalInfo = 
+ record {
+   "principal": principal;
+   status: ApprovalStatus;
+ };
+type SpinWheelResult = 
+ record {
+   message: text;
+   pointsAdded: nat;
+   remainingCooldown: nat;
+ };
+type SpinReward = 
+ record {
+   rewardType: text;
+   timestamp: int;
+   value: text;
+ };
+type RewardResult = 
+ variant {
+   notAdmin;
+   notFound;
+   sent;
+ };
+type Reward = 
+ record {
+   achievements: vec text;
+   badges: vec text;
+   points: nat;
+   totalTrophies: nat;
+   userId: principal;
+   virtualPetLevel: nat;
+ };
+type ResetResult = 
+ variant {
+   noAdmin;
+   reset;
+ };
+type ModuleStatus = 
+ record {
+   banned: bool;
+   moduleId: text;
+ };
+type ModuleBanResult = 
+ variant {
+   alreadyBanned;
+   banned;
+   notBanned;
+   unbanned;
+ };
+type Message = 
+ record {
+   content: text;
+   id: nat;
+   recipient: principal;
+   sender: principal;
+   threadId: text;
+   timestamp: int;
+ };
+type FriendResult = 
+ variant {
+   accepted;
+   alreadyAccepted;
+   alreadyFriends;
+   alreadyRequested;
+   declined;
+   notFound;
+   removed;
+   selfRequest;
+   sent;
+ };
+type FriendRequest = 
+ record {
+   createdAt: int;
+   from: principal;
+   to: principal;
+ };
+type Friend = 
+ record {
+   name: text;
+   online: bool;
+   "principal": principal;
+ };
+type ClaimResult = 
+ variant {
+   alreadyClaimed: record {admin: principal;};
+   claimed;
+ };
+type ChatThread = 
+ record {
+   friend: principal;
+   lastMessage: text;
+   lastMessageAt: int;
+   name: text;
+ };
+type ChatResult = 
+ variant {
+   banned;
+   notFriends;
+   sent;
+ };
+type AvatarConfigRef = 
+ record {
+   body: text;
+   hair: text;
+   head: text;
+   headwear: text;
+   pants: text;
+   shoes: text;
+ };
+type AvatarConfig = 
+ record {
+   body: text;
+   hair: text;
+   head: text;
+   headwear: text;
+   pants: text;
+   shoes: text;
+ };
+type ApprovalStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type AdminUserView = 
+ record {
+   avatarConfig: opt AvatarConfigRef;
+   lastSeen: int;
+   name: text;
+   "principal": principal;
+   status: text;
+ };
+type ActivityEvent = 
+ record {
+   eventType: text;
+   metadata: text;
+   "principal": principal;
+   timestamp: int;
+ };
+type AccessibilitySettings = 
+ record {
+   highContrastMode: bool;
+   largeText: bool;
+   readAloudEnabled: bool;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  acceptFriendRequest: (fromPrincipal: principal) -> (FriendResult);
+  adminSendReward: (toPrincipal: principal, points: nat) -> (RewardResult);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  banModule: (moduleId: text) -> (ModuleBanResult);
+  claimAdmin: (password: text) -> (ClaimResult);
+  claimSpinReward: (points: nat) -> (SpinWheelResult);
+  declineFriendRequest: (fromPrincipal: principal) -> (FriendResult);
+  getAdminPrincipal: () -> (opt principal) query;
+  getAllModuleStatuses: () -> (vec ModuleStatus) query;
+  getAllUsers: () -> (vec AdminUserView) query;
+  getBannedModules: () -> (vec text) query;
+  getCallerRewards: () -> (opt Reward) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatMessages: (withPrincipal: principal) -> (vec Message) query;
+  getChatThreads: () -> (vec ChatThread) query;
+  getFriendRequests: () -> (vec FriendRequest) query;
+  getFriends: () -> (vec Friend) query;
+  getFriendsList: () -> (vec AdminUserView) query;
+  getLastSpinTime: () -> (opt int) query;
+  getOnlineUsers: () -> (vec AdminUserView) query;
+  getRecentActivity: () -> (vec ActivityEvent) query;
+  getRemainingSpinCooldown: () -> (nat) query;
+  getSpinRewards: () -> (vec SpinReward) query;
+  getTotalScore: () -> (nat) query;
+  getUserActivity: (userPrincipal: principal) -> (vec ActivityEvent) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getVirtualPetHub: () -> (opt VirtualPetHub) query;
+  initializeAccessControl: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  isCallerApproved: () -> (bool);
+  isClaimedAdmin: () -> (bool) query;
+  listApprovals: () -> (vec UserApprovalInfo) query;
+  recordActivity: (eventType: text, metadata: text) -> ();
+  recordSpinReward: (reward: SpinReward) -> ();
+  removeFriend: (friendPrincipal: principal) -> (FriendResult);
+  requestApproval: () -> ();
+  resetAdmin: () -> (ResetResult);
+  saveCallerRewards: (reward: Reward) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  saveVirtualPetHub: (pet: VirtualPetHub) -> ();
+  sendChatMessage: (toPrincipal: principal, "text": text) -> (ChatResult);
+  sendFriendRequest: (toPrincipal: principal) -> (FriendResult);
+  setApproval: (user: principal, status: ApprovalStatus) -> ();
+  unbanModule: (moduleId: text) -> (ModuleBanResult);
+  updatePresence: () -> ();
+}

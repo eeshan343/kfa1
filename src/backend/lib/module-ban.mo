@@ -5,6 +5,7 @@
 
 import Set "mo:core/Set";
 import Text "mo:core/Text";
+import Array "mo:core/Array";
 import Types "../types/module-ban";
 
 module {

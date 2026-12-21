@@ -5,6 +5,7 @@
 
 import Map "mo:core/Map";
 import Set "mo:core/Set";
+import Array "mo:core/Array";
 import Principal "mo:core/Principal";
 import Time "mo:core/Time";
 import Types "../types/friends";

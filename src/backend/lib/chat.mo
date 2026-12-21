@@ -5,6 +5,8 @@
 // (passed in as a callback) before recording a message.
 
 import Map "mo:core/Map";
+import Array "mo:core/Array";
+import Iter "mo:core/Iter";
 import Principal "mo:core/Principal";
 import Text "mo:core/Text";
 import Time "mo:core/Time";
@@ -97,7 +99,7 @@ module {
         case null { false };
       };
     });
-    threads.map(
+    Iter.toArray(threads.map(
       func((tid, msgs) : (Text, [Types.Message])) : Types.ChatThread {
         // Derive the other party from the thread id (split on "|")
         let parts = tid.split(#char '|');
@@ -134,6 +136,6 @@ module {
           lastMessageAt = last.timestamp;
         };
       },
-    ).toArray();
+    ));
   };
 };
