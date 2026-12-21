@@ -1,0 +1,1747 @@
+type Aaguid = blob;
+type AccountDelegationError = variant {
+  NoSuchDelegation;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type AccountInfo = record {
+  name : opt text;
+  origin : text;
+  account_number : opt AccountNumber;
+  last_used : opt Timestamp;
+};
+type AccountNumber = nat64;
+type AccountSessionError = variant {
+  InvalidBrowserKey;
+  NoSuchDelegation;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  StaleBrowserKey;
+  NoSuchSession;
+  NoSuchAccount;
+};
+type AccountUpdate = record { name : opt text };
+type AddTentativeDeviceResponse = variant {
+  device_registration_mode_off;
+  another_device_tentatively_added;
+  passkey_with_this_public_key_is_already_used;
+  added_tentatively : record {
+    verification_code : text;
+    device_registration_timeout : Timestamp;
+  };
+};
+type AnalyticsConfig = variant {
+  Plausible : record {
+    domain : opt text;
+    track_localhost : opt bool;
+    hash_mode : opt bool;
+    api_host : opt text;
+  };
+};
+type AnchorCredentials = record {
+  recovery_phrases : vec PublicKey;
+  credentials : vec WebAuthnCredential;
+  recovery_credentials : vec WebAuthnCredential;
+};
+type AppDisablePwaWebPushSubscriptionError = variant {
+  NoSuchFrontend;
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppDisablePwaWebPushSubscriptionRequest = record {
+  frontend_origin : opt FrontendHostname;
+};
+type AppGetDelegationRequest = record {
+  session_key : SessionKey;
+  expiration : Timestamp;
+};
+type AppGetPwaNotificationError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppGetPwaNotificationRequest = record {
+  inbox_notification_id : InboxNotificationId;
+};
+type AppGetPwaNotificationResponse = record {
+  notification : opt PwaNotification;
+  event : opt PwaNotificationEvent;
+};
+type AppGetPwaWebPushSubscriptionStatusError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppGetPwaWebPushSubscriptionStatusRequest = record {
+  frontend_origin : opt FrontendHostname;
+};
+type AppGetSameDeviceLinkStatusError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppNotificationConsentStatusError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppNotificationConsentStatusResponse = record { is_granted : bool };
+type AppPrepareDelegationRequest = record { session_key : SessionKey };
+type AppPrepareDelegationResponse = record {
+  user_key : PublicKey;
+  expiration : Timestamp;
+};
+type AppPreparePwaWebPushSubscriptionError = variant {
+  NoSuchFrontend;
+  InternalCanisterError : text;
+  NoSuchSession;
+  NotificationsNotAllowed;
+};
+type AppPreparePwaWebPushSubscriptionRequest = record {
+  frontend_origin : opt FrontendHostname;
+};
+type AppPrepareSameDeviceLinkError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppPrepareSameDeviceLinkRequest = record { link_public_key : blob };
+type AppProbePwaWebPushSubscriptionError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+  NotReachable;
+};
+type AppProbePwaWebPushSubscriptionRequest = record {
+  frontend_origin : opt FrontendHostname;
+};
+type AppRemovePwaNotificationError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppRemovePwaNotificationRequest = record {
+  inbox_notification_id : InboxNotificationId;
+  frontend_origin : opt FrontendHostname;
+  not_shown : opt NotShownReason;
+};
+type AppRevokeNotificationConsentError = variant {
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppSessionError = variant {
+  NoSuchDelegation;
+  InternalCanisterError : text;
+  NoSuchSession;
+};
+type AppSetPwaWebPushSubscriptionError = variant {
+  EndpointInUse;
+  InternalCanisterError : text;
+  TransportKeyExpired;
+  NoSuchSession;
+  NotificationsNotAllowed;
+};
+type AppSetPwaWebPushSubscriptionRequest = record {
+  subscription : opt PwaWebPushSubscription;
+  frontend_origin : opt FrontendHostname;
+};
+type AppSsoDomainStatus = variant {
+  Available : record { name : opt text };
+  Unavailable : record { retry_after : opt Timestamp; reason : opt text };
+  Pending;
+};
+type ApplicationInfo = record {
+  origin : FrontendHostname;
+  notifications_allowed : bool;
+  last_notified : opt Timestamp;
+  last_used : opt Timestamp;
+};
+type ArchiveConfig = record {
+  polling_interval_ns : nat64;
+  entries_buffer_limit : nat64;
+  module_hash : blob;
+  entries_fetch_limit : nat16;
+};
+type ArchiveInfo = record {
+  archive_config : opt ArchiveConfig;
+  archive_canister : opt principal;
+};
+type AttributeSpec = record { key : text; value : opt blob; omit_scope : bool };
+type Aud = text;
+type AuthnMethod = variant { PubKey : PublicKeyAuthn; WebAuthn : WebAuthn };
+type AuthnMethodAddError = variant { InvalidMetadata : text };
+type AuthnMethodConfirmationCode = record {
+  confirmation_code : text;
+  expiration : Timestamp;
+};
+type AuthnMethodConfirmationError = variant {
+  InternalCanisterError : text;
+  RegistrationModeOff;
+  Unauthorized : principal;
+  NoAuthnMethodToConfirm;
+  WrongCode : record { retries_left : nat8 };
+};
+type AuthnMethodData = record {
+  security_settings : AuthnMethodSecuritySettings;
+  metadata : MetadataMapV2;
+  last_authentication : opt Timestamp;
+  authn_method : AuthnMethod;
+};
+type AuthnMethodMetadataReplaceError = variant {
+  AuthnMethodNotFound;
+  InvalidMetadata : text;
+};
+type AuthnMethodProtection = variant { Protected; Unprotected };
+type AuthnMethodPurpose = variant { Recovery; Authentication };
+type AuthnMethodRegisterError = variant {
+  PasskeyWithThisPublicKeyIsAlreadyUsed;
+  RegistrationModeOff;
+  RegistrationAlreadyInProgress;
+  NotSelfAuthenticating : principal;
+  InvalidMetadata : text;
+};
+type AuthnMethodRegistrationInfo = record {
+  expiration : Timestamp;
+  session : opt principal;
+  authn_method : opt AuthnMethodData;
+};
+type AuthnMethodRegistrationModeEnterError = variant {
+  InvalidRegistrationId : text;
+  InternalCanisterError : text;
+  AlreadyInProgress;
+  Unauthorized : principal;
+};
+type AuthnMethodRegistrationModeExitError = variant {
+  PasskeyWithThisPublicKeyIsAlreadyUsed;
+  InternalCanisterError : text;
+  RegistrationModeOff;
+  Unauthorized : principal;
+  InvalidMetadata : text;
+};
+type AuthnMethodReplaceError = variant {
+  PasskeyWithThisPublicKeyIsAlreadyUsed;
+  AuthnMethodNotFound;
+  InvalidMetadata : text;
+};
+type AuthnMethodSecuritySettings = record {
+  protection : AuthnMethodProtection;
+  purpose : AuthnMethodPurpose;
+};
+type AuthnMethodSecuritySettingsReplaceError = variant { AuthnMethodNotFound };
+type AuthnMethodSessionInfo = record {
+  name : opt text;
+  created_at : opt Timestamp;
+};
+type BrowserBrand = variant {
+  Edge;
+  Firefox;
+  Safari;
+  SamsungInternet;
+  Opera;
+  Other : text;
+  Chrome;
+};
+type BrowserDescription = record {
+  os : OperatingSystem;
+  model : opt text;
+  form_factor : FormFactor;
+  brand : BrowserBrand;
+};
+type BrowserInfo = record {
+  id : nat32;
+  session_count : nat32;
+  notification_app : opt NotificationAppInfo;
+  description : BrowserDescription;
+  created_at : Timestamp;
+  last_used : Timestamp;
+};
+type BufferedArchiveEntry = record {
+  sequence_number : nat64;
+  entry : blob;
+  anchor_number : UserNumber;
+  timestamp : Timestamp;
+};
+type CaptchaConfig = record {
+  max_unsolved_captchas : nat64;
+  captcha_trigger : variant {
+    Dynamic : record {
+      reference_rate_sampling_interval_s : nat64;
+      threshold_pct : nat16;
+      current_rate_sampling_interval_s : nat64;
+    };
+    Static : variant { CaptchaDisabled; CaptchaEnabled };
+  };
+};
+type CaptchaResult = ChallengeResult;
+type CertifiedAttribute = record { key : text; signature : blob; value : blob };
+type CertifiedAttributes = record {
+  expires_at_timestamp_ns : Timestamp;
+  certified_attributes : vec CertifiedAttribute;
+};
+type Challenge = record { png_base64 : text; challenge_key : ChallengeKey };
+type ChallengeKey = text;
+type ChallengeResult = record { key : ChallengeKey; chars : text };
+type CheckCaptchaArg = record { solution : text };
+type CheckCaptchaError = variant {
+  NoRegistrationFlow;
+  UnexpectedCall : record { next_step : RegistrationFlowNextStep };
+  WrongSolution : record { new_captcha_png_base64 : text };
+};
+type ClaimNotificationAppError = variant {
+  NoNotificationApp;
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  InvalidClaimToken;
+  ClaimTokenExpired;
+};
+type ClaimNotificationAppRequest = record {
+  signature : blob;
+  offering_anchor_number : UserNumber;
+  anchor_number : UserNumber;
+  expires_at_ns : nat64;
+};
+type ClaimSameDeviceLinkError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  NoPendingLink;
+};
+type ClaimSameDeviceLinkRequest = record {
+  signature : blob;
+  link_public_key : blob;
+  anchor_number : UserNumber;
+};
+type CreateAccountError = variant {
+  AccountLimitReached;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  NameTooLong;
+};
+type CredentialId = blob;
+type Delegation = record {
+  permissions : opt text;
+  pubkey : PublicKey;
+  targets : opt vec principal;
+  expiration : Timestamp;
+};
+type DelegationChain = record { links : vec DelegationLink };
+type DelegationLink = record {
+  child_dnskey : SignedRRset;
+  child_ds : SignedRRset;
+};
+type DeployArchiveResult = variant {
+  creation_in_progress;
+  success : principal;
+  failed : text;
+};
+type DeviceData = record {
+  alias : text;
+  metadata : opt MetadataMap;
+  origin : opt text;
+  protection : DeviceProtection;
+  pubkey : DeviceKey;
+  key_type : KeyType;
+  aaguid : opt Aaguid;
+  purpose : Purpose;
+  credential_id : opt CredentialId;
+};
+type DeviceKey = PublicKey;
+type DeviceKeyWithAnchor = record {
+  pubkey : DeviceKey;
+  anchor_number : UserNumber;
+};
+type DeviceProtection = variant { unprotected; protected };
+type DeviceRegistrationInfo = record {
+  tentative_device : opt DeviceData;
+  expiration : Timestamp;
+  tentative_session : opt principal;
+};
+type DeviceWithUsage = record {
+  alias : text;
+  last_usage : opt Timestamp;
+  metadata : opt MetadataMap;
+  origin : opt text;
+  protection : DeviceProtection;
+  pubkey : DeviceKey;
+  key_type : KeyType;
+  aaguid : opt Aaguid;
+  purpose : Purpose;
+  credential_id : opt CredentialId;
+};
+type DisableNotificationAppError = variant {
+  NoNotificationApp;
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type DisableNotificationAppRequest = record { anchor_number : UserNumber };
+type DnsProofBundle = record {
+  root_dnskey : SignedRRset;
+  hops : vec SignedRRset;
+  chains : vec DelegationChain;
+};
+type DnssecConfig = record { root_anchors : vec DnssecRootAnchor };
+type DnssecRootAnchor = record {
+  algorithm : nat8;
+  key_tag : nat16;
+  digest_type : nat8;
+  digest : blob;
+};
+type DohConfig = record {
+  reserved_domains : opt vec text;
+  max_cache_age_secs : opt nat64;
+};
+type DohFailureReason = variant {
+  AllProvidersFailed;
+  ResponseMalformed : text;
+  QuorumFailed : record { total : nat32; agreeing : nat32 };
+};
+type DummyAuthConfig = record { prompt_for_index : bool };
+type EmailChallenge = record { nonce : text; expires_at : Timestamp };
+type EmailChallengeDiagnostics = record {
+  created_at : Timestamp;
+  verification_path : VerificationPath;
+  message_id : opt text;
+  reason_code : text;
+};
+type EmailChallengeDnsInput = record {
+  dns_proof : opt DnsProofBundle;
+  address : text;
+};
+type EmailChallengeError = variant {
+  EmailVerificationFailed : text;
+  DkimLeafMismatch;
+  InternalCanisterError : text;
+  NonceUnknown;
+  DohFetchFailed : DohFailureReason;
+  NoDkimLeafExpected;
+  LimitReached : record { limit : nat8 };
+  DomainNotSupported : text;
+  AddressNotRegistered;
+  EmptyDkimLeafHops;
+  Unauthorized : principal;
+  NonceExpired;
+  AddressMismatch;
+  InvalidEmailAddress : text;
+  SubjectNotSigned;
+  AddressAlreadyRegistered;
+};
+type EmailChallengeResolveViaDohArg = record { nonce : text };
+type EmailChallengeStatus = variant {
+  Failed : EmailChallengeError;
+  ResolvingDoh;
+  NeedDkimLeaf : record { selector : text };
+  RecoveryReady : record {
+    user_key : UserKey;
+    expiration : Timestamp;
+    anchor_number : IdentityNumber;
+  };
+  RegistrationSucceeded;
+  Expired;
+  Pending;
+};
+type EmailChallengeSubmitDkimLeafArg = record {
+  extra_chains : vec DelegationChain;
+  hops : vec SignedRRset;
+  nonce : text;
+};
+type EmailRecoveryCredential = record {
+  created_at : Timestamp;
+  address : text;
+  last_used : opt Timestamp;
+};
+type EmailRecoveryGetDelegationArgs = record {
+  session_key : SessionKey;
+  expiration : Timestamp;
+  nonce : text;
+};
+type EnableNotificationAppError = variant {
+  NoNotificationApp;
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  NotReachable;
+};
+type EnableNotificationAppRequest = record { anchor_number : UserNumber };
+type ForgetApplicationsError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type ForgetApplicationsRequest = record {
+  origins : vec FrontendHostname;
+  anchor_number : UserNumber;
+};
+type FormFactor = variant { Unknown; Tablet; Desktop; Mobile };
+type FrontendHostname = text;
+type GetAccountError = variant {
+  NoSuchOrigin : record { anchor_number : UserNumber };
+  NoSuchAccount : record {
+    origin : FrontendHostname;
+    anchor_number : UserNumber;
+  };
+};
+type GetAccountSessionRequest = record {
+  session_id : nat64;
+  session_key : SessionKey;
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  expiration : Timestamp;
+  identity_number : UserNumber;
+};
+type GetAccountSessionResponse = record {
+  signed_delegation : SignedDelegation;
+};
+type GetAccountsError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type GetAttributesError = variant {
+  AuthorizationError : principal;
+  ValidationError : record { problems : vec text };
+  GetAccountError : GetAccountError;
+};
+type GetAttributesRequest = record {
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  attributes : vec record { text; blob };
+  issued_at_timestamp_ns : Timestamp;
+  identity_number : IdentityNumber;
+};
+type GetDefaultAccountError = variant {
+  NoSuchOrigin : record { anchor_number : UserNumber };
+  NoSuchAnchor;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type GetDelegationResponse = variant {
+  no_such_delegation;
+  signed_delegation : SignedDelegation;
+};
+type GetIcrc3AttributeError = variant {
+  AuthorizationError : principal;
+  NoSuchSignature;
+  ValidationError : record { problems : vec text };
+  GetAccountError : GetAccountError;
+};
+type GetIcrc3AttributeRequest = record {
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  message : blob;
+  identity_number : IdentityNumber;
+};
+type GetIcrc3AttributeResponse = record { signature : blob };
+type GetIdAliasError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  NoSuchCredentials : text;
+};
+type GetIdAliasRequest = record {
+  rp_id_alias_jwt : text;
+  issuer : FrontendHostname;
+  issuer_id_alias_jwt : text;
+  relying_party : FrontendHostname;
+  identity_number : IdentityNumber;
+};
+type GetNotificationAppStatusRequest = record { anchor_number : UserNumber };
+type GetNotificationDelegationRequest = record {
+  session_key : SessionKey;
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  expiration : Timestamp;
+  anchor_number : UserNumber;
+};
+type GetNotificationDelegationResponse = record {
+  sender_info_signature : blob;
+  signed_delegation : SignedDelegation;
+};
+type GetNotificationError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type GetNotificationPathStatusError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type GetNotificationPathStatusRequest = record {
+  path : NotificationPath;
+  anchor_number : UserNumber;
+};
+type GetNotificationRequest = record {
+  inbox_notification_id : InboxNotificationId;
+  browser_id : nat32;
+  anchor_number : UserNumber;
+};
+type GetNotificationResponse = record { notification : opt NotificationToShow };
+type GetSsoDiscoveryStatusRequest = record {
+  target_app_origin : opt FrontendHostname;
+  org_domain : text;
+};
+type GetWebPushSubscriptionStatusRequest = record {
+  anchor_number : UserNumber;
+};
+type HeaderField = record { text; text };
+type HttpRequest = record {
+  url : text;
+  method : text;
+  body : blob;
+  headers : vec HeaderField;
+  certificate_version : opt nat16;
+};
+type HttpResponse = record {
+  body : blob;
+  headers : vec HeaderField;
+  upgrade : opt bool;
+  status_code : nat16;
+};
+type Icrc3Value = variant {
+  Int : int;
+  Map : vec record { text; Icrc3Value };
+  Nat : nat;
+  Blob : blob;
+  Text : text;
+  Array : vec Icrc3Value;
+};
+type IdAliasCredentials = record {
+  rp_id_alias_credential : SignedIdAlias;
+  issuer_id_alias_credential : SignedIdAlias;
+};
+type IdRegFinishArg = record {
+  name : opt text;
+  authn_method : AuthnMethodData;
+};
+type IdRegFinishError = variant {
+  SsoNormalLoginRequired;
+  NoRegistrationFlow;
+  UnexpectedCall : record { next_step : RegistrationFlowNextStep };
+  InvalidAuthnMethod : text;
+  StorageError : text;
+};
+type IdRegFinishResult = record { identity_number : nat64 };
+type IdRegNextStepResult = record { next_step : RegistrationFlowNextStep };
+type IdRegStartError = variant {
+  InvalidCaller;
+  AlreadyInProgress;
+  RateLimitExceeded;
+};
+type IdentityAnchorInfo = record {
+  name : opt text;
+  created_at : opt Timestamp;
+  devices : vec DeviceWithUsage;
+  openid_credentials : opt vec OpenIdCredential;
+  device_registration : opt DeviceRegistrationInfo;
+};
+type IdentityAuthnInfo = record {
+  authn_methods : vec AuthnMethod;
+  recovery_authn_methods : vec AuthnMethod;
+};
+type IdentityForNotification = record {
+  name : opt text;
+  anchor_number : UserNumber;
+};
+type IdentityInfo = record {
+  authn_methods : vec AuthnMethodData;
+  verified_emails : opt vec VerifiedEmail;
+  metadata : MetadataMapV2;
+  name : opt text;
+  email_recovery : opt vec EmailRecoveryCredential;
+  created_at : opt Timestamp;
+  browsers : opt vec BrowserInfo;
+  mcp_config : opt McpConfig;
+  authn_method_registration : opt AuthnMethodRegistrationInfo;
+  openid_credentials : opt vec OpenIdCredential;
+};
+type IdentityInfoError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type IdentityMetadataReplaceError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  StorageSpaceExceeded : record {
+    space_required : nat64;
+    space_available : nat64;
+  };
+};
+type IdentityNumber = nat64;
+type IdentityPropertiesReplace = record { name : opt text };
+type IdentityPropertiesReplaceError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  NameTooLong : record { limit : nat64 };
+  StorageSpaceExceeded : record {
+    space_required : nat64;
+    space_available : nat64;
+  };
+};
+type InboxNotificationId = nat64;
+type InstalledAppsPath = record {
+  origin : FrontendHostname;
+  frontend_origin : opt FrontendHostname;
+  account_principal : principal;
+};
+type InternetIdentityInit = record {
+  doh_config : opt opt DohConfig;
+  is_production : opt bool;
+  backend_canister_id : opt principal;
+  enable_dapps_explorer : opt bool;
+  assigned_user_number_range : opt record { nat64; nat64 };
+  new_flow_origins : opt vec text;
+  dnssec_config : opt opt DnssecConfig;
+  notifications_allow_insecure_endpoint : opt bool;
+  notifications_enabled : opt bool;
+  archive_config : opt ArchiveConfig;
+  canister_creation_cycles_cost : opt nat64;
+  analytics_config : opt opt AnalyticsConfig;
+  enable_dnssec_email_recovery : opt bool;
+  related_origins : opt vec text;
+  openid_configs : opt vec OpenIdConfig;
+  backend_origin : opt text;
+  captcha_config : opt CaptchaConfig;
+  mcp_official_url : opt opt text;
+  dummy_auth : opt opt DummyAuthConfig;
+  notifications_allow_insecure_sender_list : opt bool;
+  sso_allow_insecure_discovery : opt bool;
+  register_rate_limit : opt RateLimitConfig;
+};
+type InternetIdentityStats = record {
+  storage_layout_version : nat8;
+  users_registered : nat64;
+  assigned_user_number_range : record { nat64; nat64 };
+  archive_info : ArchiveInfo;
+  canister_creation_cycles_cost : nat64;
+  event_aggregations : vec record { text; vec record { text; nat64 } };
+};
+type Iss = text;
+type JWT = text;
+type KeyType = variant {
+  platform;
+  seed_phrase;
+  cross_platform;
+  unknown;
+  browser_storage_key;
+};
+type LinkNotificationAppError = variant {
+  InternalCanisterError : text;
+  PrincipalAlreadyInUse;
+  NoPendingLink;
+  AppPrincipalIsAnonymous;
+};
+type LinkNotificationAppRequest = record {
+  app_principal : principal;
+  app_id : opt NotificationAppId;
+  anchor_number : UserNumber;
+};
+type LinkNotificationAppResponse = record { app_id : NotificationAppId };
+type ListApplicationsError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type ListApplicationsRequest = record { anchor_number : UserNumber };
+type ListAvailableAttributesError = variant {
+  AuthorizationError : principal;
+  ValidationError : record { problems : vec text };
+};
+type ListAvailableAttributesRequest = record {
+  attributes : opt vec text;
+  identity_number : IdentityNumber;
+  include_private_relay_emails : opt bool;
+};
+type ListAvailableAttributesResponse = vec record { text; blob };
+type LookupByRegistrationIdError = variant { InvalidRegistrationId : text };
+type McpConfig = record { url : opt text; enabled : bool };
+type McpFilterLiveSessionsError = variant {
+  TooManySessions : record { limit : nat64 };
+};
+type McpFilterLiveSessionsRequest = record {
+  session_principals : vec principal;
+};
+type McpFilterLiveSessionsResponse = record {
+  live_sessions : vec McpLiveSession;
+};
+type McpLiveSession = record {
+  expiration : Timestamp;
+  session_principal : principal;
+};
+type McpPrepareDelegation = record {
+  user_key : UserKey;
+  account_number : opt AccountNumber;
+  expiration : Timestamp;
+};
+type McpRegistrationV2 = record {
+  permissions : Permissions;
+  expiration : Timestamp;
+};
+type MetadataMap = vec record {
+  text;
+  variant { map : MetadataMap; string : text; bytes : blob };
+};
+type MetadataMapV2 = vec record {
+  text;
+  variant { Map : MetadataMapV2; String : text; Bytes : blob };
+};
+type NotAccepted = record {
+  id : NotificationId;
+  recipient : principal;
+  reason : NotAcceptedReason;
+};
+type NotAcceptedReason = variant {
+  NoSuchRecipient;
+  NoChannel;
+  Deferred : record { retry_after : Timestamp };
+};
+type NotShownReason = variant { PayloadUnreachable; PayloadRejected };
+type Notification = record {
+  id : NotificationId;
+  urgency : opt Urgency;
+  recipient : principal;
+  expires_at : opt Timestamp;
+};
+type NotificationAppAnchorsRequest = record { app_id : NotificationAppId };
+type NotificationAppId = nat64;
+type NotificationAppInfo = record {
+  last_seen_ns : nat64;
+  enabled : bool;
+  subscribed : bool;
+};
+type NotificationAppStatus = variant {
+  Linked : NotificationAppInfo;
+  NoApp;
+  AwaitingInstall : nat64;
+};
+type NotificationConsentGrantedRequest = record {
+  origin : text;
+  anchor_number : UserNumber;
+};
+type NotificationDelegationError = variant {
+  NoNotificationAccess;
+  NoSuchDelegation;
+  InternalCanisterError : text;
+};
+type NotificationEvent = variant { NotificationsOn : IdentityForNotification };
+type NotificationGrantConsentError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type NotificationGrantConsentRequest = record {
+  origin : text;
+  anchor_number : UserNumber;
+};
+type NotificationId = nat64;
+type NotificationPath = variant {
+  ThisBrowser;
+  InstalledApps : InstalledAppsPath;
+};
+type NotificationPathStatus = record {
+  subscriptions : vec SubscriptionDeliveryStatus;
+};
+type NotificationRevokeConsentError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type NotificationRevokeConsentRequest = record {
+  origin : text;
+  anchor_number : UserNumber;
+};
+type NotificationToShow = record {
+  id : NotificationId;
+  origin : opt FrontendHostname;
+  canister_id : principal;
+  event : opt NotificationEvent;
+  account_number : opt AccountNumber;
+};
+type OfferNotificationAppError = variant {
+  NoNotificationApp;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type OfferNotificationAppRequest = record { anchor_number : UserNumber };
+type OpenIDRegFinishArg = record {
+  jwt : JWT;
+  name : text;
+  origin : opt text;
+  salt : Salt;
+  discovery_domain : opt text;
+};
+type OpenIdConfig = record {
+  auth_uri : text;
+  jwks_uri : text;
+  logo : text;
+  name : text;
+  fedcm_uri : opt text;
+  email_verification : opt OpenIdEmailVerification;
+  issuer : text;
+  auth_scope : vec text;
+  seed_jwks : opt vec vec record { text; text };
+  client_id : text;
+};
+type OpenIdCredential = record {
+  aud : Aud;
+  iss : Iss;
+  sub : Sub;
+  metadata : MetadataMapV2;
+  sso_domain : opt text;
+  sso_name : opt text;
+  last_usage_timestamp : opt Timestamp;
+};
+type OpenIdCredentialAddError = variant {
+  OpenIdCredentialAlreadyRegistered;
+  InternalCanisterError : text;
+  JwtExpired;
+  Unauthorized : principal;
+  JwtVerificationFailed;
+};
+type OpenIdCredentialKey = record { Iss; Sub; Aud };
+type OpenIdCredentialRemoveError = variant {
+  InternalCanisterError : text;
+  OpenIdCredentialNotFound;
+  Unauthorized : principal;
+};
+type OpenIdDelegationError = variant {
+  SsoDomainMismatch : record { registered_sso_domain : opt text };
+  NoSuchDelegation;
+  NoSuchAnchor;
+  JwtExpired;
+  JwtVerificationFailed;
+};
+type OpenIdEmailVerification = variant { Google; Unknown; Apple; Microsoft };
+type OpenIdPrepareDelegationResponse = record {
+  user_key : UserKey;
+  expiration : Timestamp;
+  anchor_number : UserNumber;
+};
+type OperatingSystem = variant {
+  Ios;
+  Linux;
+  Android;
+  Macos;
+  ChromeOs;
+  Windows;
+  Other : text;
+  Ipados;
+};
+type Permissions = variant { all; queries };
+type PrepareAccountDelegation = record {
+  user_key : UserKey;
+  expiration : Timestamp;
+};
+type PrepareAccountSessionRequest = record {
+  permissions : opt Permissions;
+  browser_description : BrowserDescription;
+  max_idle : opt nat64;
+  session_key : SessionKey;
+  valid_for : opt nat64;
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  next_browser_key : PublicKey;
+  next_browser_key_signature : blob;
+  current_browser_key_signature : blob;
+  current_browser_key : PublicKey;
+  identity_number : UserNumber;
+};
+type PrepareAccountSessionResponse = record {
+  user_key : PublicKey;
+  browser_id : nat32;
+  session_id : nat64;
+  expiration : Timestamp;
+  account_principal : principal;
+};
+type PrepareAttributeError = variant {
+  AuthorizationError : principal;
+  ValidationError : record { problems : vec text };
+  GetAccountError : GetAccountError;
+};
+type PrepareAttributeRequest = record {
+  origin : FrontendHostname;
+  attribute_keys : vec text;
+  account_number : opt AccountNumber;
+  identity_number : IdentityNumber;
+};
+type PrepareAttributeResponse = record {
+  attributes : vec record { text; blob };
+  issued_at_timestamp_ns : Timestamp;
+};
+type PrepareIcrc3AttributeError = variant {
+  AuthorizationError : principal;
+  ValidationError : record { problems : vec text };
+  GetAccountError : GetAccountError;
+  AttributeMismatch : record { problems : vec text };
+};
+type PrepareIcrc3AttributeRequest = record {
+  unmapped_origin : opt FrontendHostname;
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  attributes : vec AttributeSpec;
+  nonce : blob;
+  identity_number : IdentityNumber;
+};
+type PrepareIcrc3AttributeResponse = record { message : blob };
+type PrepareIdAliasError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type PrepareIdAliasRequest = record {
+  issuer : FrontendHostname;
+  relying_party : FrontendHostname;
+  identity_number : IdentityNumber;
+};
+type PrepareMcpRegistrationDelegation = record {
+  user_key : UserKey;
+  trusted_url : text;
+  expiration : Timestamp;
+};
+type PrepareNotificationAppLinkError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  LinkPrincipalIsAnonymous;
+  AppAlreadyDelivering;
+};
+type PrepareNotificationAppLinkRequest = record {
+  link_principal : principal;
+  anchor_number : UserNumber;
+};
+type PrepareNotificationDelegationRequest = record {
+  session_key : SessionKey;
+  origin : FrontendHostname;
+  account_number : opt AccountNumber;
+  anchor_number : UserNumber;
+};
+type PrepareNotificationDelegationResponse = record {
+  user_key : UserKey;
+  expiration : Timestamp;
+  sender_info : blob;
+};
+type PrepareSessionDelegation = record {
+  user_key : UserKey;
+  expiration : Timestamp;
+};
+type PrepareWebPushSubscriptionError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type PrepareWebPushSubscriptionResponse = record {
+  vapid_public_key : blob;
+  transport_public_key : blob;
+};
+type PreparedIdAlias = record {
+  rp_id_alias_jwt : text;
+  issuer_id_alias_jwt : text;
+  canister_sig_pk_der : PublicKey;
+};
+type ProbeNotificationAppError = variant {
+  NoNotificationApp;
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  NotReachable;
+};
+type ProbeNotificationAppRequest = record { anchor_number : UserNumber };
+type ProbeNotificationPathError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  NotReachable;
+};
+type ProbeNotificationPathRequest = record {
+  path : NotificationPath;
+  anchor_number : UserNumber;
+};
+type PublicKey = blob;
+type PublicKeyAuthn = record { pubkey : PublicKey };
+type Purpose = variant { authentication; recovery };
+type PwaNotification = record { id : NotificationId; canister_id : principal };
+type PwaNotificationEvent = variant { NotificationsOn };
+type PwaWebPushSubscription = record {
+  sealed_auth : blob;
+  endpoint : text;
+  p256dh : blob;
+  transport_key : blob;
+};
+type PwaWebPushSubscriptionStatus = variant {
+  Disabled;
+  Subscribed : WebPushSubscriptionStatus;
+  NotSubscribed;
+};
+type RateLimitConfig = record { max_tokens : nat64; time_per_token_ns : nat64 };
+type RegisterResponse = variant {
+  device_already_used;
+  bad_challenge;
+  canister_full;
+  registered : record { user_number : UserNumber };
+};
+type RegistrationFlowNextStep = variant {
+  CheckCaptcha : record { captcha_png_base64 : text };
+  Finish;
+};
+type RegistrationId = text;
+type RemoveNotificationError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type RemoveNotificationRequest = record {
+  inbox_notification_id : InboxNotificationId;
+  browser_id : nat32;
+  anchor_number : UserNumber;
+  not_shown : opt NotShownReason;
+};
+type RemoveNotificationResponse = record {};
+type RemoveUnansweredPwaWebPushSubscriptionsError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+};
+type RemoveUnansweredPwaWebPushSubscriptionsRequest = record {
+  origin : FrontendHostname;
+  frontend_origin : opt FrontendHostname;
+  account_principal : principal;
+  anchor_number : UserNumber;
+};
+type RemoveWebPushSubscriptionError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type RemoveWebPushSubscriptionRequest = record {
+  browser_id : nat32;
+  anchor_number : UserNumber;
+};
+type RevokeBrowserSessionsRequest = record {
+  browser_id : nat32;
+  identity_number : UserNumber;
+};
+type Rrsig = record {
+  algorithm : nat8;
+  signature : blob;
+  original_ttl : nat32;
+  signer_name : blob;
+  labels : nat8;
+  inception : nat32;
+  expiration : nat32;
+  key_tag : nat16;
+  type_covered : nat16;
+};
+type Salt = blob;
+type SameDeviceLinkStatus = variant {
+  OtherPathMayDeliver;
+  Linked;
+  NoOtherPath;
+};
+type SendNotificationArg = record {
+  derivation_origin : opt FrontendHostname;
+  notifications : vec Notification;
+  origin : FrontendHostname;
+};
+type SendNotificationError = variant {
+  NoSuchFrontend;
+  TooManyNotifications : record { limit : nat32 };
+  InternalCanisterError : text;
+  NoSuchSender;
+};
+type SendNotificationResponse = record { not_accepted : vec NotAccepted };
+type SessionDelegationError = variant {
+  NoSuchDelegation;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type SessionKey = PublicKey;
+type SessionRevokeError = variant {
+  InternalCanisterError : text;
+  Unauthorized : principal;
+};
+type SetDefaultAccountError = variant {
+  NoSuchOrigin : record { anchor_number : UserNumber };
+  NoSuchAnchor;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  NoSuchAccount : record {
+    origin : FrontendHostname;
+    anchor_number : UserNumber;
+  };
+};
+type SetWebPushSubscriptionError = variant {
+  InvalidBrowserKey;
+  InternalCanisterError : text;
+  TransportKeyExpired;
+};
+type SetWebPushSubscriptionRequest = record {
+  sealed_auth : blob;
+  endpoint : text;
+  anchor_number : UserNumber;
+  p256dh : blob;
+  transport_key : blob;
+};
+type SignedDelegation = record { signature : blob; delegation : Delegation };
+type SignedIdAlias = record {
+  credential_jws : text;
+  id_alias : principal;
+  id_dapp : principal;
+};
+type SignedRRset = record {
+  ttl : nat32;
+  name : blob;
+  rdata : vec blob;
+  rrsig : Rrsig;
+  rtype : nat16;
+};
+type SmtpAddress = record { domain : text; user : text };
+type SmtpEnvelope = record { to : vec SmtpAddress; from : SmtpAddress };
+type SmtpHeader = record { value : text; name : text };
+type SmtpMessage = record { body : blob; headers : vec SmtpHeader };
+type SmtpRequest = record {
+  envelope : opt SmtpEnvelope;
+  message : opt SmtpMessage;
+  gateway_flags : opt vec text;
+  message_id : opt text;
+};
+type SmtpRequestError = record { code : nat64; message : text };
+type SmtpResponse = variant { Ok : record {}; Err : SmtpRequestError };
+type SsoDiscovery = record {
+  scopes : vec text;
+  name : opt text;
+  authorization_endpoint : text;
+  issuer : text;
+  resolved_client_id : opt text;
+  discovery_domain : text;
+  client_id : text;
+  session_max_age_ns : nat64;
+};
+type SsoDiscoveryStatus = variant {
+  Failed : record { retry_after : opt Timestamp; reason : opt text };
+  Resolved : SsoDiscovery;
+  Pending;
+};
+type SsoGetDelegationRequest = record {
+  jwt : JWT;
+  session_key : SessionKey;
+  salt : Salt;
+  sso_attr_bundle : blob;
+  target_app_origin : FrontendHostname;
+  expiration : Timestamp;
+  org_domain : text;
+};
+type SsoGetDelegationResponse = record {
+  signed_delegation : SignedDelegation;
+  sso_attr_bundle_signature : blob;
+};
+type SsoPrepareDelegationRequest = record {
+  jwt : JWT;
+  session_key : SessionKey;
+  salt : Salt;
+  target_app_origin : FrontendHostname;
+  org_domain : text;
+};
+type SsoPrepareDelegationResponse = record {
+  user_key : UserKey;
+  sso_attr_bundle : blob;
+  expiration : Timestamp;
+  anchor_number : UserNumber;
+};
+type StreamingCallbackHttpResponse = record { token : opt Token; body : blob };
+type StreamingStrategy = variant {
+  Callback : record {
+    token : Token;
+    callback : func (Token) -> (StreamingCallbackHttpResponse) query;
+  };
+};
+type Sub = text;
+type SubscriptionDeliveryStatus = record {
+  is_disabled : opt bool;
+  unanswered_pushes : opt UnansweredPushes;
+  has_probe_had_its_answer_time : bool;
+  probe_sent_at_ns : opt Timestamp;
+};
+type Timestamp = nat64;
+type Token = record {};
+type UnansweredPushes = record {
+  first_sent_at_ns : Timestamp;
+  count : nat32;
+  is_past_limit : bool;
+};
+type UpdateAccountError = variant {
+  AccountLimitReached;
+  InternalCanisterError : text;
+  Unauthorized : principal;
+  NameTooLong;
+};
+type Urgency = variant { Low; High; VeryLow; Normal };
+type UserKey = PublicKey;
+type UserNumber = nat64;
+type VerificationPath = variant { Doh; Dnssec };
+type VerifiedEmail = record {
+  is_private_relay : opt bool;
+  address : text;
+  verified_at : Timestamp;
+};
+type VerifyTentativeDeviceResponse = variant {
+  device_registration_mode_off;
+  verified;
+  wrong_code : record { retries_left : nat8 };
+  no_device_to_verify;
+};
+type WebAuthn = record {
+  pubkey : PublicKey;
+  aaguid : opt Aaguid;
+  credential_id : CredentialId;
+};
+type WebAuthnCredential = record {
+  pubkey : PublicKey;
+  credential_id : CredentialId;
+};
+type WebPushSubscriptionStatus = record {
+  endpoint : text;
+  unanswered_pushes : opt UnansweredPushes;
+  probe_sent_at_ns : opt Timestamp;
+};
+service : (opt InternetIdentityInit) -> {
+  acknowledge_entries : (nat64) -> ();
+  add : (UserNumber, DeviceData) -> ();
+  add_tentative_device : (UserNumber, DeviceData) -> (
+      AddTentativeDeviceResponse,
+    );
+  app_disable_pwa_webpush_subscription : (
+      AppDisablePwaWebPushSubscriptionRequest,
+    ) -> (variant { Ok; Err : AppDisablePwaWebPushSubscriptionError; Pending });
+  app_get_delegation : (AppGetDelegationRequest) -> (
+      variant { Ok : SignedDelegation; Err : AppSessionError },
+    ) query;
+  app_get_pwa_notification : (AppGetPwaNotificationRequest) -> (
+      variant {
+        Ok : AppGetPwaNotificationResponse;
+        Err : AppGetPwaNotificationError;
+      },
+    ) query;
+  app_get_pwa_webpush_subscription_status : (
+      AppGetPwaWebPushSubscriptionStatusRequest,
+    ) -> (
+      variant {
+        Ok : PwaWebPushSubscriptionStatus;
+        Err : AppGetPwaWebPushSubscriptionStatusError;
+      },
+    ) query;
+  app_get_same_device_link_status : () -> (
+      variant {
+        Ok : SameDeviceLinkStatus;
+        Err : AppGetSameDeviceLinkStatusError;
+      },
+    ) query;
+  app_notification_consent_status : () -> (
+      variant {
+        Ok : AppNotificationConsentStatusResponse;
+        Err : AppNotificationConsentStatusError;
+      },
+    ) query;
+  app_prepare_delegation : (AppPrepareDelegationRequest) -> (
+      variant { Ok : AppPrepareDelegationResponse; Err : AppSessionError },
+    );
+  app_prepare_pwa_webpush_subscription : (
+      AppPreparePwaWebPushSubscriptionRequest,
+    ) -> (
+      variant {
+        Ok : PrepareWebPushSubscriptionResponse;
+        Err : AppPreparePwaWebPushSubscriptionError;
+        Pending;
+      },
+    );
+  app_prepare_same_device_link : (AppPrepareSameDeviceLinkRequest) -> (
+      variant { Ok; Err : AppPrepareSameDeviceLinkError },
+    );
+  app_probe_pwa_webpush_subscription : (
+      AppProbePwaWebPushSubscriptionRequest,
+    ) -> (variant { Ok; Err : AppProbePwaWebPushSubscriptionError });
+  app_remove_pwa_notification : (AppRemovePwaNotificationRequest) -> (
+      variant {
+        Ok : RemoveNotificationResponse;
+        Err : AppRemovePwaNotificationError;
+      },
+    );
+  app_revoke_notification_consent : () -> (
+      variant { Ok; Err : AppRevokeNotificationConsentError },
+    );
+  app_revoke_session : () -> (variant { Ok; Err : AppSessionError });
+  app_send_notification : (SendNotificationArg) -> (
+      variant { Ok : SendNotificationResponse; Err : SendNotificationError },
+    );
+  app_set_pwa_webpush_subscription : (AppSetPwaWebPushSubscriptionRequest) -> (
+      variant { Ok; Err : AppSetPwaWebPushSubscriptionError },
+    );
+  app_sso_domain_check : (text) -> ();
+  app_sso_domain_status : (text) -> (AppSsoDomainStatus) query;
+  authn_method_add : (IdentityNumber, AuthnMethodData) -> (
+      variant { Ok; Err : AuthnMethodAddError },
+    );
+  authn_method_confirm : (IdentityNumber, text) -> (
+      variant { Ok; Err : AuthnMethodConfirmationError },
+    );
+  authn_method_metadata_replace : (
+      IdentityNumber,
+      PublicKey,
+      MetadataMapV2,
+    ) -> (variant { Ok; Err : AuthnMethodMetadataReplaceError });
+  authn_method_register : (IdentityNumber, AuthnMethodData) -> (
+      variant {
+        Ok : AuthnMethodConfirmationCode;
+        Err : AuthnMethodRegisterError;
+      },
+    );
+  authn_method_registration_mode_enter : (
+      IdentityNumber,
+      opt RegistrationId,
+    ) -> (
+      variant {
+        Ok : record { expiration : Timestamp };
+        Err : AuthnMethodRegistrationModeEnterError;
+      },
+    );
+  authn_method_registration_mode_exit : (
+      IdentityNumber,
+      opt AuthnMethodData,
+    ) -> (variant { Ok; Err : AuthnMethodRegistrationModeExitError });
+  authn_method_remove : (IdentityNumber, PublicKey) -> (variant { Ok; Err });
+  authn_method_replace : (IdentityNumber, PublicKey, AuthnMethodData) -> (
+      variant { Ok; Err : AuthnMethodReplaceError },
+    );
+  authn_method_security_settings_replace : (
+      IdentityNumber,
+      PublicKey,
+      AuthnMethodSecuritySettings,
+    ) -> (variant { Ok; Err : AuthnMethodSecuritySettingsReplaceError });
+  authn_method_session_info : (IdentityNumber) -> (
+      opt AuthnMethodSessionInfo,
+    ) query;
+  authn_method_session_register : (IdentityNumber) -> (
+      variant {
+        Ok : AuthnMethodConfirmationCode;
+        Err : AuthnMethodRegisterError;
+      },
+    );
+  browser_get_notification : (GetNotificationRequest) -> (
+      variant { Ok : GetNotificationResponse; Err : GetNotificationError },
+    ) query;
+  browser_remove_notification : (RemoveNotificationRequest) -> (
+      variant {
+        Ok : RemoveNotificationResponse;
+        Err : RemoveNotificationError;
+      },
+    );
+  check_captcha : (CheckCaptchaArg) -> (
+      variant { Ok : IdRegNextStepResult; Err : CheckCaptchaError },
+    );
+  check_session : () -> (bool) query;
+  claim_notification_app : (ClaimNotificationAppRequest) -> (
+      variant { Ok; Err : ClaimNotificationAppError },
+    );
+  claim_same_device_link : (ClaimSameDeviceLinkRequest) -> (
+      variant { Ok; Err : ClaimSameDeviceLinkError },
+    );
+  config : () -> (InternetIdentityInit) query;
+  create_account : (UserNumber, FrontendHostname, text) -> (
+      variant { Ok : AccountInfo; Err : CreateAccountError },
+    );
+  create_challenge : () -> (Challenge);
+  deploy_archive : (blob) -> (DeployArchiveResult);
+  disable_notification_app : (DisableNotificationAppRequest) -> (
+      variant { Ok; Err : DisableNotificationAppError },
+    );
+  discover_sso : (text) -> ();
+  email_challenge_diagnostics : (text) -> (opt EmailChallengeDiagnostics) query;
+  email_challenge_resolve_via_doh : (EmailChallengeResolveViaDohArg) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  email_challenge_status : (text) -> (EmailChallengeStatus) query;
+  email_challenge_submit_dkim_leaf : (EmailChallengeSubmitDkimLeafArg) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  email_recovery_credential_prepare_add : (
+      IdentityNumber,
+      EmailChallengeDnsInput,
+    ) -> (variant { Ok : EmailChallenge; Err : EmailChallengeError });
+  email_recovery_credential_remove : (IdentityNumber, text) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  email_recovery_diagnostics : (text) -> (opt EmailChallengeDiagnostics) query;
+  email_recovery_get_delegation : (EmailRecoveryGetDelegationArgs) -> (
+      variant { Ok : SignedDelegation; Err : EmailChallengeError },
+    ) query;
+  email_recovery_prepare_delegation : (EmailChallengeDnsInput, SessionKey) -> (
+      variant { Ok : EmailChallenge; Err : EmailChallengeError },
+    );
+  email_recovery_resolve_via_doh : (EmailChallengeResolveViaDohArg) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  email_recovery_status : (text) -> (EmailChallengeStatus) query;
+  email_recovery_submit_dkim_leaf : (EmailChallengeSubmitDkimLeafArg) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  enable_notification_app : (EnableNotificationAppRequest) -> (
+      variant { Ok : NotificationId; Err : EnableNotificationAppError },
+    );
+  enter_device_registration_mode : (UserNumber) -> (Timestamp);
+  exit_device_registration_mode : (UserNumber) -> ();
+  fetch_entries : () -> (vec BufferedArchiveEntry);
+  forget_applications : (ForgetApplicationsRequest) -> (
+      variant { Ok; Err : ForgetApplicationsError },
+    );
+  get_account_delegation : (
+      UserNumber,
+      FrontendHostname,
+      opt AccountNumber,
+      SessionKey,
+      Timestamp,
+      opt Permissions,
+    ) -> (
+      variant { Ok : SignedDelegation; Err : AccountDelegationError },
+    ) query;
+  get_account_session : (GetAccountSessionRequest) -> (
+      variant { Ok : GetAccountSessionResponse; Err : AccountSessionError },
+    ) query;
+  get_accounts : (UserNumber, FrontendHostname) -> (
+      variant { Ok : vec AccountInfo; Err : GetAccountsError },
+    ) query;
+  get_anchor_credentials : (UserNumber) -> (AnchorCredentials) query;
+  get_anchor_info : (UserNumber) -> (IdentityAnchorInfo);
+  get_attributes : (GetAttributesRequest) -> (
+      variant { Ok : CertifiedAttributes; Err : GetAttributesError },
+    ) query;
+  get_default_account : (UserNumber, FrontendHostname) -> (
+      variant { Ok : AccountInfo; Err : GetDefaultAccountError },
+    ) query;
+  get_delegation : (UserNumber, FrontendHostname, SessionKey, Timestamp) -> (
+      GetDelegationResponse,
+    ) query;
+  get_icrc3_attributes : (GetIcrc3AttributeRequest) -> (
+      variant { Ok : GetIcrc3AttributeResponse; Err : GetIcrc3AttributeError },
+    ) query;
+  get_id_alias : (GetIdAliasRequest) -> (
+      variant { Ok : IdAliasCredentials; Err : GetIdAliasError },
+    ) query;
+  get_mcp_registration_delegation : (
+      UserNumber,
+      SessionKey,
+      PublicKey,
+      Timestamp,
+    ) -> (variant { Ok : SignedDelegation; Err : text }) query;
+  get_notification_app_status : (GetNotificationAppStatusRequest) -> (
+      NotificationAppStatus,
+    ) query;
+  get_notification_delegation : (GetNotificationDelegationRequest) -> (
+      variant {
+        Ok : GetNotificationDelegationResponse;
+        Err : NotificationDelegationError;
+      },
+    ) query;
+  get_notification_path_status : (GetNotificationPathStatusRequest) -> (
+      variant {
+        Ok : NotificationPathStatus;
+        Err : GetNotificationPathStatusError;
+      },
+    ) query;
+  get_principal : (UserNumber, FrontendHostname) -> (principal) query;
+  get_session_delegation : (UserNumber, SessionKey, Timestamp) -> (
+      variant { Ok : SignedDelegation; Err : SessionDelegationError },
+    ) query;
+  get_sso_discovery_status : (GetSsoDiscoveryStatusRequest) -> (
+      SsoDiscoveryStatus,
+    ) query;
+  get_webpush_subscription_status : (GetWebPushSubscriptionStatusRequest) -> (
+      opt WebPushSubscriptionStatus,
+    ) query;
+  http_request : (HttpRequest) -> (HttpResponse) query;
+  identity_authn_info : (IdentityNumber) -> (
+      variant { Ok : IdentityAuthnInfo; Err },
+    ) query;
+  identity_info : (IdentityNumber) -> (
+      variant { Ok : IdentityInfo; Err : IdentityInfoError },
+    );
+  identity_metadata_replace : (IdentityNumber, MetadataMapV2) -> (
+      variant { Ok; Err : IdentityMetadataReplaceError },
+    );
+  identity_properties_replace : (IdentityNumber, IdentityPropertiesReplace) -> (
+      variant { Ok; Err : IdentityPropertiesReplaceError },
+    );
+  identity_registration_finish : (IdRegFinishArg) -> (
+      variant { Ok : IdRegFinishResult; Err : IdRegFinishError },
+    );
+  identity_registration_start : () -> (
+      variant { Ok : IdRegNextStepResult; Err : IdRegStartError },
+    );
+  init_salt : () -> ();
+  link_notification_app : (LinkNotificationAppRequest) -> (
+      variant {
+        Ok : LinkNotificationAppResponse;
+        Err : LinkNotificationAppError;
+      },
+    );
+  list_applications : (ListApplicationsRequest) -> (
+      variant { Ok : vec ApplicationInfo; Err : ListApplicationsError },
+    ) query;
+  list_available_attributes : (ListAvailableAttributesRequest) -> (
+      variant {
+        Ok : ListAvailableAttributesResponse;
+        Err : ListAvailableAttributesError;
+      },
+    ) query;
+  lookup : (UserNumber) -> (vec DeviceData) query;
+  lookup_by_registration_mode_id : (RegistrationId) -> (
+      opt IdentityNumber,
+    ) query;
+  lookup_caller_identity_by_recovery_phrase : () -> (opt IdentityNumber);
+  lookup_device_key : (blob) -> (opt DeviceKeyWithAnchor) query;
+  mcp_filter_live_sessions : (McpFilterLiveSessionsRequest) -> (
+      variant {
+        Ok : McpFilterLiveSessionsResponse;
+        Err : McpFilterLiveSessionsError;
+      },
+    ) query;
+  mcp_get_accounts : (FrontendHostname) -> (
+      variant { Ok : vec AccountInfo; Err : AccountDelegationError },
+    ) query;
+  mcp_get_config : (UserNumber) -> (opt McpConfig) query;
+  mcp_get_delegation : (
+      FrontendHostname,
+      opt AccountNumber,
+      SessionKey,
+      Timestamp,
+    ) -> (
+      variant { Ok : SignedDelegation; Err : AccountDelegationError },
+    ) query;
+  mcp_prepare_delegation : (
+      FrontendHostname,
+      opt AccountNumber,
+      SessionKey,
+      opt nat64,
+    ) -> (variant { Ok : McpPrepareDelegation; Err : AccountDelegationError });
+  mcp_register_v2 : (SessionKey) -> (
+      variant { Ok : McpRegistrationV2; Err : text },
+    );
+  mcp_set_config : (UserNumber, McpConfig) -> (variant { Ok; Err : text });
+  notification_app_anchors : (NotificationAppAnchorsRequest) -> (
+      vec UserNumber,
+    ) query;
+  notification_consent_granted : (NotificationConsentGrantedRequest) -> (
+      bool,
+    ) query;
+  notification_grant_consent : (NotificationGrantConsentRequest) -> (
+      variant { Ok; Err : NotificationGrantConsentError },
+    );
+  notification_revoke_consent : (NotificationRevokeConsentRequest) -> (
+      variant { Ok; Err : NotificationRevokeConsentError },
+    );
+  openid_credential_add : (IdentityNumber, JWT, Salt, opt text) -> (
+      variant { Ok; Err : OpenIdCredentialAddError; Pending },
+    );
+  openid_credential_remove : (IdentityNumber, OpenIdCredentialKey) -> (
+      variant { Ok; Err : OpenIdCredentialRemoveError },
+    );
+  openid_get_delegation : (JWT, Salt, SessionKey, Timestamp, opt text) -> (
+      variant { Ok : SignedDelegation; Err : OpenIdDelegationError; Pending },
+    ) query;
+  openid_identity_registration_finish : (OpenIDRegFinishArg) -> (
+      variant { Ok : IdRegFinishResult; Err : IdRegFinishError; Pending },
+    );
+  openid_prepare_delegation : (JWT, Salt, SessionKey, opt text) -> (
+      variant {
+        Ok : OpenIdPrepareDelegationResponse;
+        Err : OpenIdDelegationError;
+        Pending;
+      },
+    );
+  prepare_account_delegation : (
+      UserNumber,
+      FrontendHostname,
+      opt AccountNumber,
+      SessionKey,
+      opt nat64,
+      opt Permissions,
+    ) -> (
+      variant { Ok : PrepareAccountDelegation; Err : AccountDelegationError },
+    );
+  prepare_account_session : (PrepareAccountSessionRequest) -> (
+      variant { Ok : PrepareAccountSessionResponse; Err : AccountSessionError },
+    );
+  prepare_attributes : (PrepareAttributeRequest) -> (
+      variant { Ok : PrepareAttributeResponse; Err : PrepareAttributeError },
+    );
+  prepare_delegation : (
+      UserNumber,
+      FrontendHostname,
+      SessionKey,
+      opt nat64,
+    ) -> (UserKey, Timestamp);
+  prepare_icrc3_attributes : (PrepareIcrc3AttributeRequest) -> (
+      variant {
+        Ok : PrepareIcrc3AttributeResponse;
+        Err : PrepareIcrc3AttributeError;
+      },
+    );
+  prepare_id_alias : (PrepareIdAliasRequest) -> (
+      variant { Ok : PreparedIdAlias; Err : PrepareIdAliasError },
+    );
+  prepare_mcp_registration_delegation : (
+      UserNumber,
+      SessionKey,
+      opt Permissions,
+      opt nat64,
+    ) -> (variant { Ok : PrepareMcpRegistrationDelegation; Err : text });
+  prepare_notification_app_link : (PrepareNotificationAppLinkRequest) -> (
+      variant { Ok; Err : PrepareNotificationAppLinkError },
+    );
+  prepare_notification_delegation : (PrepareNotificationDelegationRequest) -> (
+      variant {
+        Ok : PrepareNotificationDelegationResponse;
+        Err : NotificationDelegationError;
+      },
+    );
+  prepare_session_delegation : (UserNumber, SessionKey, opt nat64) -> (
+      variant { Ok : PrepareSessionDelegation; Err : SessionDelegationError },
+    );
+  prepare_webpush_subscription : (UserNumber) -> (
+      variant {
+        Ok : PrepareWebPushSubscriptionResponse;
+        Err : PrepareWebPushSubscriptionError;
+        Pending;
+      },
+    );
+  probe_notification_app : (ProbeNotificationAppRequest) -> (
+      variant { Ok : NotificationId; Err : ProbeNotificationAppError },
+    );
+  probe_notification_path : (ProbeNotificationPathRequest) -> (
+      variant { Ok; Err : ProbeNotificationPathError },
+    );
+  register : (DeviceData, ChallengeResult, opt principal) -> (RegisterResponse);
+  remove : (UserNumber, DeviceKey) -> ();
+  remove_unanswered_pwa_webpush_subscriptions : (
+      RemoveUnansweredPwaWebPushSubscriptionsRequest,
+    ) -> (variant { Ok; Err : RemoveUnansweredPwaWebPushSubscriptionsError });
+  remove_webpush_subscription : (RemoveWebPushSubscriptionRequest) -> (
+      variant { Ok; Err : RemoveWebPushSubscriptionError },
+    );
+  replace : (UserNumber, DeviceKey, DeviceData) -> ();
+  revoke_browser_sessions : (RevokeBrowserSessionsRequest) -> (
+      variant { Ok; Err : SessionRevokeError },
+    );
+  set_default_account : (UserNumber, FrontendHostname, opt AccountNumber) -> (
+      variant { Ok : AccountInfo; Err : SetDefaultAccountError },
+    );
+  set_webpush_subscription : (SetWebPushSubscriptionRequest) -> (
+      variant { Ok; Err : SetWebPushSubscriptionError },
+    );
+  smtp_request : (SmtpRequest) -> (SmtpResponse);
+  smtp_request_validate : (SmtpRequest) -> (SmtpResponse) query;
+  sso_get_delegation : (SsoGetDelegationRequest) -> (
+      variant {
+        Ok : SsoGetDelegationResponse;
+        Err : OpenIdDelegationError;
+        Pending;
+      },
+    ) query;
+  sso_prepare_delegation : (SsoPrepareDelegationRequest) -> (
+      variant {
+        Ok : SsoPrepareDelegationResponse;
+        Err : OpenIdDelegationError;
+        Pending;
+      },
+    );
+  stats : () -> (InternetIdentityStats) query;
+  update : (UserNumber, DeviceKey, DeviceData) -> ();
+  update_account : (
+      UserNumber,
+      FrontendHostname,
+      opt AccountNumber,
+      AccountUpdate,
+    ) -> (variant { Ok : AccountInfo; Err : UpdateAccountError });
+  verified_email_prepare_add : (IdentityNumber, EmailChallengeDnsInput) -> (
+      variant { Ok : EmailChallenge; Err : EmailChallengeError },
+    );
+  verified_email_remove : (IdentityNumber, text) -> (
+      variant { Ok; Err : EmailChallengeError },
+    );
+  verify_tentative_device : (UserNumber, text) -> (
+      VerifyTentativeDeviceResponse,
+    );
+  whoami : () -> (principal) query;
+}

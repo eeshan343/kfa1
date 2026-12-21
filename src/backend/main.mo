@@ -38,86 +38,86 @@ import Common "types/common";
 
 
 
-actor {
+persistent actor {
   include MixinObjectStorage();
 
-  let accessControlState = AccessControl.initState();
-  let approvalState = UserApproval.initState(accessControlState);
-  let adminClaimState = AdminClaimLib.newState();
+  transient let accessControlState = AccessControl.initState();
+  transient let approvalState = UserApproval.initState(accessControlState);
+  transient let adminClaimState = AdminClaimLib.newState();
 
   // --- Stable state declarations ---
   // Declared up here (before the transient callbacks and domain mixins) so
   // the callbacks and `include` blocks can reference them. Motoko allows
   // forward references to type declarations, but `let` bindings must be
   // defined before use.
-  let userProfiles = Map.empty<Principal, UserProfile>();
-  let adminUserStatuses = Map.empty<Principal, AdminUserStatus>();
-  let adminFeatureRestrictions = Map.empty<Principal, [AdminFeatureRestriction]>();
+  transient let userProfiles = Map.empty<Principal, UserProfile>();
+  transient let adminUserStatuses = Map.empty<Principal, AdminUserStatus>();
+  transient let adminFeatureRestrictions = Map.empty<Principal, [AdminFeatureRestriction]>();
 
-  let gameProgress = Map.empty<Principal, [GameProgress]>();
-  let eclipseAIBehavior = Map.empty<Text, EclipseAIBehavior>();
-  let events = Map.empty<Text, Event>();
-  let onlineUsers = Map.empty<Principal, OnlineUser>();
-  let videoProjects = Map.empty<Text, VideoProject>();
-  let cardDesigns = Map.empty<Text, CardDesign>();
-  let jokes = Map.empty<Text, Joke>();
-  let feedback = Map.empty<Text, Feedback>();
-  let rewards = Map.empty<Principal, Reward>();
-  let badges = Map.empty<Text, Badge>();
-  let badgeProofs = Map.empty<Principal, [BadgeProof]>();
-  let parentalControls = Map.empty<Principal, ParentalControl>();
-  let games = Map.empty<Text, Game>();
-  let hubCategories = Map.empty<Text, HubCategory>();
-  let seasonalEvents = Map.empty<Text, SeasonalEvent>();
-  let mascotInteractions = Map.empty<Principal, [MascotInteraction]>();
-  let storyProjects = Map.empty<Text, StoryProject>();
-  let craftProjects = Map.empty<Text, CraftProject>();
-  let artGallery = Map.empty<Text, ArtGallerySubmission>();
-  let spinRewards = Map.empty<Principal, [SpinReward]>();
-  let lastSpinTime = Map.empty<Principal, Int>();
-  let stickers = Map.empty<Text, Sticker>();
-  let musicRemixes = Map.empty<Text, MusicRemix>();
-  let musicRemixStudios = Map.empty<Text, MusicRemixStudio>();
-  let certificates = Map.empty<Text, Certificate>();
-  let interactiveShorts = Map.empty<Text, InteractiveShort>();
-  let greenScreenFun = Map.empty<Text, GreenScreenFun>();
-  let karaokeMode = Map.empty<Text, KaraokeMode>();
-  let danceRoutines = Map.empty<Text, DanceRoutine>();
-  let creativeFunHub = Map.empty<Principal, CreativeFunHub>();
-  let learnHub = Map.empty<Principal, LearnHub>();
-  let virtualPetHubMap = Map.empty<Principal, VirtualPetHub>();
-  let smartHub = Map.empty<Principal, SmartHubData>();
-  let inventionStories = Map.empty<Text, InventionStory>();
-  let ticTacToes = Map.empty<Text, TicTacToe>();
-  let jokeFavorites = Map.empty<Principal, [Text]>();
-  let jokeRatings = Map.empty<Principal, Map.Map<Text, Nat>>();
-  let eventNotificationsDismissed = Map.empty<Principal, Set.Set<Text>>();
-  let scaryHubGames = Map.empty<Text, ScaryHubGameEntry>();
-  let videoChannels = Map.empty<Text, VideoChannel>();
-  let userFavoriteChannels = Map.empty<Principal, Set.Set<Text>>();
+  transient let gameProgress = Map.empty<Principal, [GameProgress]>();
+  transient let eclipseAIBehavior = Map.empty<Text, EclipseAIBehavior>();
+  transient let events = Map.empty<Text, Event>();
+  transient let onlineUsers = Map.empty<Principal, OnlineUser>();
+  transient let videoProjects = Map.empty<Text, VideoProject>();
+  transient let cardDesigns = Map.empty<Text, CardDesign>();
+  transient let jokes = Map.empty<Text, Joke>();
+  transient let feedback = Map.empty<Text, Feedback>();
+  transient let rewards = Map.empty<Principal, Reward>();
+  transient let badges = Map.empty<Text, Badge>();
+  transient let badgeProofs = Map.empty<Principal, [BadgeProof]>();
+  transient let parentalControls = Map.empty<Principal, ParentalControl>();
+  transient let games = Map.empty<Text, Game>();
+  transient let hubCategories = Map.empty<Text, HubCategory>();
+  transient let seasonalEvents = Map.empty<Text, SeasonalEvent>();
+  transient let mascotInteractions = Map.empty<Principal, [MascotInteraction]>();
+  transient let storyProjects = Map.empty<Text, StoryProject>();
+  transient let craftProjects = Map.empty<Text, CraftProject>();
+  transient let artGallery = Map.empty<Text, ArtGallerySubmission>();
+  transient let spinRewards = Map.empty<Principal, [SpinReward]>();
+  transient let lastSpinTime = Map.empty<Principal, Int>();
+  transient let stickers = Map.empty<Text, Sticker>();
+  transient let musicRemixes = Map.empty<Text, MusicRemix>();
+  transient let musicRemixStudios = Map.empty<Text, MusicRemixStudio>();
+  transient let certificates = Map.empty<Text, Certificate>();
+  transient let interactiveShorts = Map.empty<Text, InteractiveShort>();
+  transient let greenScreenFun = Map.empty<Text, GreenScreenFun>();
+  transient let karaokeMode = Map.empty<Text, KaraokeMode>();
+  transient let danceRoutines = Map.empty<Text, DanceRoutine>();
+  transient let creativeFunHub = Map.empty<Principal, CreativeFunHub>();
+  transient let learnHub = Map.empty<Principal, LearnHub>();
+  transient let virtualPetHubMap = Map.empty<Principal, VirtualPetHub>();
+  transient let smartHub = Map.empty<Principal, SmartHubData>();
+  transient let inventionStories = Map.empty<Text, InventionStory>();
+  transient let ticTacToes = Map.empty<Text, TicTacToe>();
+  transient let jokeFavorites = Map.empty<Principal, [Text]>();
+  transient let jokeRatings = Map.empty<Principal, Map.Map<Text, Nat>>();
+  transient let eventNotificationsDismissed = Map.empty<Principal, Set.Set<Text>>();
+  transient let scaryHubGames = Map.empty<Text, ScaryHubGameEntry>();
+  transient let videoChannels = Map.empty<Text, VideoChannel>();
+  transient let userFavoriteChannels = Map.empty<Principal, Set.Set<Text>>();
 
-  let activityLog = List.empty<ActivityEvent>();
-  var nextActivityId : Nat = 0;
+  transient let activityLog = List.empty<ActivityEvent>();
+  transient var nextActivityId : Nat = 0;
 
   // --- New domain state (friends, chat, module-ban, admin-tracking) ---
   // Friends: pending requests keyed by recipient; accepted friendships keyed
   // by user (symmetric — both parties store each other).
-  let friendRequests = Map.empty<Principal, [FriendsTypes.FriendRequest]>();
-  let friendships = Map.empty<Principal, Set.Set<Principal>>();
+  transient let friendRequests = Map.empty<Principal, [FriendsTypes.FriendRequest]>();
+  transient let friendships = Map.empty<Principal, Set.Set<Principal>>();
   // Chat: messages keyed by threadId (stable ordering of the two participants).
   // The nextMessageId counter lives inside the chat state record so the chat
   // mixin can mutate it by reference (var fields passed by value do not
   // propagate back to the actor).
-  let chatMessages = Map.empty<Text, [ChatTypes.Message]>();
-  let chatState : ChatTypes.State = {
+  transient let chatMessages = Map.empty<Text, [ChatTypes.Message]>();
+  transient let chatState : ChatTypes.State = {
     messages = chatMessages;
     var nextMessageId = 0;
   };
   // Module-ban: a single set of banned module ids.
-  let bannedModules = Set.empty<Text>();
+  transient let bannedModules = Set.empty<Text>();
   // Admin-tracking: per-user activity and a global recent-activity feed.
-  let userActivity = Map.empty<Principal, [Common.ActivityEvent]>();
-  let recentActivity = List.empty<Common.ActivityEvent>();
+  transient let userActivity = Map.empty<Principal, [Common.ActivityEvent]>();
+  transient let recentActivity = List.empty<Common.ActivityEvent>();
 
   // MixinAuthorization is required by the platform build check
   // (include-authorization). It provides the AccessControl-based isCallerAdmin.
@@ -144,7 +144,7 @@ actor {
   };
   // 4-minute offline timeout (4 * 60 * 1_000_000_000 nanoseconds). A user is
   // considered online only while their last heartbeat is within this window.
-  let PRESENCE_TIMEOUT : Int = 4 * 60 * 1_000_000_000;
+  transient let PRESENCE_TIMEOUT : Int = 4 * 60 * 1_000_000_000;
   transient let isOnline = func(p : Principal) : Bool {
     switch (onlineUsers.get(p)) {
       case (?u) { (Time.now() - u.lastSeen) < PRESENCE_TIMEOUT };
@@ -291,10 +291,10 @@ actor {
     addPoints,
   );
 
-  let SPIN_COOLDOWN = 1200000000000; // 20 minutes in nanoseconds
-  let DEFAULT_TROPHIES : Nat = 70;
-  let TROPHIES_PER_GAME : Nat = 2;
-  let WELCOME_BACK_BONUS : Nat = 40;
+  transient let SPIN_COOLDOWN = 1200000000000; // 20 minutes in nanoseconds
+  transient let DEFAULT_TROPHIES : Nat = 70;
+  transient let TROPHIES_PER_GAME : Nat = 2;
+  transient let WELCOME_BACK_BONUS : Nat = 40;
 
   public type UserProfile = {
     name : Text;

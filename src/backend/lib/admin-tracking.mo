@@ -5,6 +5,8 @@
 
 import Map "mo:core/Map";
 import List "mo:core/List";
+import Array "mo:core/Array";
+import Principal "mo:core/Principal";
 import Time "mo:core/Time";
 import Types "../types/admin-tracking";
 
@@ -63,8 +65,8 @@ module {
     lastSeenOf : Principal -> Int,
   ) : [Types.AdminUserView] {
     let allProfiles = profiles();
-    allProfiles.map<(Principal, { name : Text; avatarConfig : ?{ body : Text; head : Text; hair : Text; pants : Text; headwear : Text; shoes : Text } }), Types.AdminUserView>(
-      func(p : Principal, profile : { name : Text; avatarConfig : ?{ body : Text; head : Text; hair : Text; pants : Text; headwear : Text; shoes : Text } }) : Types.AdminUserView = {
+    allProfiles.map(
+      func((p, profile) : (Principal, { name : Text; avatarConfig : ?{ body : Text; head : Text; hair : Text; pants : Text; headwear : Text; shoes : Text } })) : Types.AdminUserView = {
         principal = p;
         name = profile.name;
         status = statusOf(p);
