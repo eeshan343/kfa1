@@ -282,7 +282,7 @@ export default function AdminDashboardPage({
       {
         onSuccess: () =>
           toast.success(
-            `${user.name} ${isBanned ? "unbanned" : "banned"} (local view)`,
+            `${user.name} ${isBanned ? "unbanned" : "banned"}`,
           ),
         onError: (err) =>
           toast.error(err.message || "Failed to update user status"),

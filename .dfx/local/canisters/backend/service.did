@@ -243,6 +243,7 @@ service : {
   sendChatMessage: (toPrincipal: principal, "text": text) -> (ChatResult);
   sendFriendRequest: (toPrincipal: principal) -> (FriendResult);
   setApproval: (user: principal, status: ApprovalStatus) -> ();
+  setUserStatus: (user: principal, status: text) -> ();
   unbanModule: (moduleId: text) -> (ModuleBanResult);
   updatePresence: () -> ();
 }
