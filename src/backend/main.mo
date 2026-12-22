@@ -161,6 +161,7 @@ persistent actor {
     };
   };
   transient let isAdmin = func(p : Principal) : Bool {
+    AdminClaimLib.isAdmin(adminClaimState, p) or
     AccessControl.isAdmin(accessControlState, p);
   };
   transient let allProfiles = func() : [(Principal, { name : Text; avatarConfig : ?AvatarConfig })] {
@@ -900,8 +901,13 @@ persistent actor {
     // return to detect "no profile yet" and trigger registration via
     // saveCallerUserProfile. Trapping here surfaced as "Failed to save avatar"
     // on the first save attempt.
-    if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      return null;
+    switch (accessControlState.userRoles.get(caller)) {
+      case (null) { return null };
+      case (?role) {
+        if (role != #admin and role != #user) {
+          return null;
+        };
+      };
     };
     userProfiles.get(caller);
   };
@@ -917,9 +923,7 @@ persistent actor {
     // Auto-register the caller with #user permission if not already registered.
     // This lets avatar save work for unregistered users (the avatar save flow
     // is the first write many users perform).
-    if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      AccessControl.initialize(accessControlState, caller);
-    };
+    AccessControl.initialize(accessControlState, caller);
 
     let isNewProfile = switch (userProfiles.get(caller)) {
       case (null) { true };
@@ -1129,5 +1133,18 @@ persistent actor {
       Runtime.trap("Unauthorized: Only admins can set approval status");
     };
     UserApproval.setApproval(approvalState, user, status);
+  };
+
+  public shared ({ caller }) func setUserStatus(user : Principal, status : Text) : async () {
+    if (not isAdmin(caller)) {
+      Runtime.trap("Unauthorized: Only admins can set user status");
+    };
+    switch (status) {
+      case ("active") { adminUserStatuses.add(user, #active) };
+      case ("restricted") { adminUserStatuses.add(user, #restricted) };
+      case ("suspended") { adminUserStatuses.add(user, #suspended) };
+      case ("banned") { adminUserStatuses.add(user, #banned) };
+      case (_) { Runtime.trap("Invalid user status") };
+    };
   };
 };

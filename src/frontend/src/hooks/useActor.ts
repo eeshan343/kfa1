@@ -1,7 +1,7 @@
 import { useInternetIdentity } from "@caffeineai/core-infrastructure";
 import { ExternalBlob } from "@caffeineai/object-storage";
 import { HttpAgent, type Identity } from "@icp-sdk/core/agent";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createActor } from "../backend";
 import type { backendInterface } from "../backend";
 
@@ -45,6 +45,7 @@ const noopDownload = async (_bytes: Uint8Array): Promise<ExternalBlob> =>
 export function useActor(): UseActorResult {
   const [canisterId, setCanisterId] = useState<string>(() => getCanisterId());
   const [isFetching, setIsFetching] = useState<boolean>(!canisterId);
+  const [actor, setActor] = useState<backendInterface | null>(null);
   const resolvedRef = useRef(false);
   const { identity } = useInternetIdentity();
 
@@ -58,13 +59,49 @@ export function useActor(): UseActorResult {
     });
   }, [canisterId]);
 
-  const actor = useMemo<backendInterface | null>(() => {
-    if (!canisterId) return null;
-    const agent = HttpAgent.createSync({
-      host: window.location.origin,
-      identity: identity as Identity | undefined,
+  useEffect(() => {
+    if (!canisterId) {
+      setActor(null);
+      return;
+    }
+
+    let cancelled = false;
+    setIsFetching(true);
+
+    const initializeActor = async () => {
+      const agent = HttpAgent.createSync({
+        host: window.location.origin,
+        identity: identity as Identity | undefined,
+      });
+
+      const hostname = window.location.hostname;
+      const isLocalReplica =
+        hostname === "localhost" ||
+        hostname === "127.0.0.1" ||
+        hostname.endsWith(".localhost") ||
+        hostname.endsWith(".app.github.dev");
+
+      if (isLocalReplica) {
+        await agent.fetchRootKey();
+      }
+
+      if (cancelled) return;
+      setActor(
+        createActor(canisterId, noopUpload, noopDownload, { agent }),
+      );
+      setIsFetching(false);
+    };
+
+    void initializeActor().catch((error: unknown) => {
+      if (cancelled) return;
+      console.error("Failed to initialize backend actor", error);
+      setActor(null);
+      setIsFetching(false);
     });
-    return createActor(canisterId, noopUpload, noopDownload, { agent });
+
+    return () => {
+      cancelled = true;
+    };
   }, [canisterId, identity]);
 
   return { actor, isFetching };

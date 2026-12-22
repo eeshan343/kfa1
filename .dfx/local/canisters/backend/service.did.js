@@ -244,6 +244,7 @@ export const idlFactory = ({ IDL }) => {
     'sendChatMessage' : IDL.Func([IDL.Principal, IDL.Text], [ChatResult], []),
     'sendFriendRequest' : IDL.Func([IDL.Principal], [FriendResult], []),
     'setApproval' : IDL.Func([IDL.Principal, ApprovalStatus], [], []),
+    'setUserStatus' : IDL.Func([IDL.Principal, IDL.Text], [], []),
     'unbanModule' : IDL.Func([IDL.Text], [ModuleBanResult], []),
     'updatePresence' : IDL.Func([], [], []),
   });

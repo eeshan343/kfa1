@@ -813,19 +813,19 @@ export function useRecordGamePlay() {
 // Admin User Management Hooks
 export function useSetUserStatus() {
   const queryClient = useQueryClient();
+  const { actor } = useActor();
 
   return useMutation({
     mutationFn: async ({
       userId,
       status,
     }: { userId: Principal; status: AdminUserStatus }) => {
-      const statuses = JSON.parse(localStorage.getItem("userStatuses") || "{}");
-      statuses[userId.toString()] = status;
-      localStorage.setItem("userStatuses", JSON.stringify(statuses));
+      if (!actor) throw new Error("Backend actor not ready");
+      await actor.setUserStatus(userId, status);
       return status;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["adminDashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["adminAllUsers"] });
     },
   });
 }

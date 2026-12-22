@@ -210,6 +210,7 @@ export interface backendInterface {
     sendChatMessage(toPrincipal: Principal, text: string): Promise<ChatResult>;
     sendFriendRequest(toPrincipal: Principal): Promise<FriendResult>;
     setApproval(user: Principal, status: ApprovalStatus): Promise<void>;
+    setUserStatus(user: Principal, status: string): Promise<void>;
     unbanModule(moduleId: string): Promise<ModuleBanResult>;
     updatePresence(): Promise<void>;
 }

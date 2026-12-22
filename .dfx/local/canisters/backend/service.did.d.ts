@@ -214,6 +214,7 @@ export interface _SERVICE {
   'sendChatMessage' : ActorMethod<[Principal, string], ChatResult>,
   'sendFriendRequest' : ActorMethod<[Principal], FriendResult>,
   'setApproval' : ActorMethod<[Principal, ApprovalStatus], undefined>,
+  'setUserStatus' : ActorMethod<[Principal, string], undefined>,
   'unbanModule' : ActorMethod<[string], ModuleBanResult>,
   'updatePresence' : ActorMethod<[], undefined>,
 }

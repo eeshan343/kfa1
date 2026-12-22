@@ -274,6 +274,7 @@ export interface backendInterface {
     sendChatMessage(toPrincipal: Principal, text: string): Promise<ChatResult>;
     sendFriendRequest(toPrincipal: Principal): Promise<FriendResult>;
     setApproval(user: Principal, status: ApprovalStatus): Promise<void>;
+    setUserStatus(user: Principal, status: string): Promise<void>;
     unbanModule(moduleId: string): Promise<ModuleBanResult>;
     updatePresence(): Promise<void>;
 }
@@ -991,6 +992,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.setApproval(arg0, to_candid_ApprovalStatus_n43(this._uploadFile, this._downloadFile, arg1));
+            return result;
+        }
+    }
+    async setUserStatus(arg0: Principal, arg1: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.setUserStatus(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.setUserStatus(arg0, arg1);
             return result;
         }
     }
